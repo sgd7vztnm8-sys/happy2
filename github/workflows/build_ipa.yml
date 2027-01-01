@@ -1,0 +1,40 @@
+ name: Build IPA (unsigned)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Archive (unsigned)
+        run: |
+          xcodebuild archive \
+            -project LJCoupon.xcodeproj \
+            -scheme LJCoupon \
+            -configuration Release \
+            -archivePath build/LJCoupon.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/Payload
+          cp -r "build/LJCoupon.xcarchive/Products/Applications/LJCoupon.app" build/Payload/
+          cd build
+          zip -r LJCoupon_unsigned.ipa Payload
+          ls -lh LJCoupon_unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LJCoupon-ipa
+          path: build/LJCoupon_unsigned.ipa
