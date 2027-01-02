@@ -1,5 +1,6 @@
 //  ContentView.swift — 主界面（对应 Android 版 MainActivity，功能一一对应）
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     @StateObject private var log = LogStore.shared
@@ -95,8 +96,8 @@ struct ContentView: View {
                     ScrollViewReader { proxy in
                         ScrollView {
                             LazyVStack(alignment: .leading, spacing: 2) {
-                                ForEach(Array(log.lines.enumerated()), id: \.offset) { _, line in
-                                    Text(line).font(.system(size: 10, design: .monospaced))
+                                ForEach(Array(log.lines.indices), id: \.self) { idx in
+                                    Text(log.lines[idx]).font(.system(size: 10, design: .monospaced))
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                 }
                             }
@@ -108,7 +109,7 @@ struct ContentView: View {
                         }
                     }
                     HStack {
-                        ShareLink(item: log.readText(), preview: SharePreview("ljsc_backend_log.txt"))
+                        Button("复制日志") { UIPasteboard.general.string = log.readText() }
                         Spacer()
                         Button("清空日志", role: .destructive) { log.clear() }
                     }
