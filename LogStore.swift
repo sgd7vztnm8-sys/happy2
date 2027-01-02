@@ -1,5 +1,6 @@
 //  LogStore.swift — 日志与结果文件（对应 Android 版 CouponEngine 内的文件日志）
 import Foundation
+import Combine
 
 final class LogStore: ObservableObject {
     static let shared = LogStore()
