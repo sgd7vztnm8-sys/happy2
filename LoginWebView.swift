@@ -11,9 +11,7 @@ struct LoginWebView: View {
 
     var body: some View {
         NavigationView {
-            WebView {
-                // 登录成功跳回 szlcsc.com 后，点右上角按钮保存 Cookie
-            }
+            WebView()
             .ignoresSafeArea(edges: .bottom)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
