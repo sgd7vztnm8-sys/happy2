@@ -1,7 +1,7 @@
 //  Prefs.swift — 本地配置（对应 Android 版 Prefs.java）
 import Foundation
 
-struct Prefs {
+final class Prefs {
     static let shared = Prefs()
     private let d = UserDefaults.standard
 
