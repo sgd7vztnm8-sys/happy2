@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runs-on: [macos-15-intel, macos-13]
+        runs-on: [macos-15-intel]
     runs-on: ${{ matrix.runs-on }}
     timeout-minutes: 60
     steps:
