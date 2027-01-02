@@ -49,7 +49,7 @@ struct ContentView: View {
                         Spacer()
                     }
                     .font(.subheadline)
-                    statusText
+                    Text(statusText)
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
